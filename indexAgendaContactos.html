@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Contactos PWA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="indexagenda.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+    <header>
+        <h1><i class="fas fa-address-book"></i> Agenda de Contactos</h1>
+        <p>Guarda y organiza tus contactos importantes</p>
+    </header>
+    
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Buscar contactos...">
+        </div>
+        
+        <div class="add-contact">
+            <h2><i class="fas fa-plus-circle"></i> Añadir Nuevo Contacto</h2>
+            <form id="new-contact-form">
+                <div class="form-group">
+                    <label for="new-contact-name">Nombre</label>
+                    <input type="text" id="new-contact-name" placeholder="Nombre completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-contact-phone">Teléfono</label>
+                    <input type="tel" id="new-contact-phone" placeholder="Número de teléfono">
+                </div>
+                <div class="form-group">
+                    <label for="new-contact-email">Correo</label>
+                    <input type="email" id="new-contact-email" placeholder="Correo electrónico">
+                </div>
+                <button type="submit" class="btn-add">Agregar Contacto</button>
+            </form>
+        </div>
+        
+        <div class="contacts-list">
+            <h2><i class="fas fa-users"></i> Mis Contactos</h2>
+            <div id="contacts">
+                <div class="empty-state">
+                    <i class="fas fa-address-book"></i>
+                    <p>No hay contactos aún. Agrega tu primer contacto.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dexie.js para base de datos local -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.0.0/dexie.min.js"></script>
+    <script src="indexagenda.js"></script>
+</body>
+</html>
